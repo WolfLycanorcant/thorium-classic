@@ -30,7 +30,8 @@ export default function processReport(report: string, system: System) {
   });
 
   // #[1 - 2]
-  const matches = returnReport.match(/#\[ ?([0-9]+) ?- ?([0-9]+) ?\]/gi) || [];
+  const matches: string[] =
+    returnReport.match(/#\[ ?([0-9]+) ?- ?([0-9]+) ?\]/gi) || [];
   matches.forEach(m => {
     const index = returnReport.indexOf(m);
     returnReport = returnReport.replace(m, "");
@@ -43,7 +44,8 @@ export default function processReport(report: string, system: System) {
   });
 
   // #["String1", "String2", "String3", etc.]
-  const stringMatches = returnReport.match(/#\[ ?("|')[^\]]*("|') ?]/gi) || [];
+  const stringMatches: string[] =
+    returnReport.match(/#\[ ?("|')[^\]]*("|') ?]/gi) || [];
   stringMatches.forEach(m => {
     const index = returnReport.indexOf(m);
     returnReport = returnReport.replace(m, "");
@@ -52,7 +54,7 @@ export default function processReport(report: string, system: System) {
       returnReport,
       index,
       0,
-      randomFromList(strings).replace(/"/gi, ""),
+      String(randomFromList(strings || []) || "").replace(/"/gi, ""),
     );
   });
 

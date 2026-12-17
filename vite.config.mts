@@ -41,11 +41,11 @@ export default defineConfig({
     assetsInlineLimit: 0,
   },
   server: {
-    port: 3000,
+    port: 3005,
     proxy: {
-      "/assets": "http://localhost:3001",
-      "^/(export|import).*": "http://localhost:3001",
-      "/upload": "http://localhost:3001",
+      "/assets": "http://localhost:3006",
+      "^/(export|import).*": "http://localhost:3006",
+      "/upload": "http://localhost:3006",
     },
   },
   optimizeDeps: {

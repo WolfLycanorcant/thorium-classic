@@ -96,7 +96,7 @@ class Events extends EventEmitter {
   spaceEdventuresToken?: string = null;
   googleSheetsTokens: any = {};
   httpOnly: boolean = false;
-  port: number = process.env.NODE_ENV === "production" ? 4444 : 3001;
+  port: number = process.env.NODE_ENV === "production" ? 4444 : 3006;
 
   events: any[] = [];
   mutations: {[key: string]: Function} = {};
@@ -161,7 +161,7 @@ class Events extends EventEmitter {
         if (process.env.NODE_ENV === "production") {
           this.port = Number(value);
         } else {
-          this.port = 3001;
+          this.port = 3006;
         }
       }
       if (key === "motus" && snapshot.motus) {

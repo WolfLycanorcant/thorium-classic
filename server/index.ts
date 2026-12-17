@@ -1,3 +1,5 @@
+// Must run first to restore removed Node globals/exports for legacy deps.
+import "./bootstrap/nodeCompat";
 // Bootstrap things one step at a time with promises;
 import init from "./bootstrap/init";
 import express from "./bootstrap/express";
